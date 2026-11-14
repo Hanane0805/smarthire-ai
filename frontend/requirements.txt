@@ -1,0 +1,13 @@
+# Streamlit
+streamlit==1.39.0
+streamlit-option-menu==0.3.6
+plotly==5.24.1
+pandas==2.2.3
+
+# HTTP client (vers API FastAPI)
+httpx==0.27.2
+requests==2.32.3
+
+# Utilitaires
+python-dotenv==1.0.1
+PyJWT==2.9.0

@@ -1,0 +1,3 @@
+# Backend dependencies (déjà inclus dans ../requirements.txt)
+# Ce fichier permet de builder le backend seul si besoin.
+-r ../requirements.txt

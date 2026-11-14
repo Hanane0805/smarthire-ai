@@ -1,0 +1,66 @@
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Variables d'environnement (NE JAMAIS COMMITTER)
+.env
+.env.local
+.env.*.local
+
+# Base de données locale
+*.db
+*.sqlite3
+postgres_data/
+
+# n8n
+n8n_data/
+n8n/nodes/
+
+# Fichiers uploadés / générés
+uploads/
+data/uploads/
+*.log
+
+# Docker
+docker-compose.override.yml
+
+# Modèles NLP téléchargés (si trop lourds)
+models/
+*.bin
+nlp_models/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
