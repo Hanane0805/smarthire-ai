@@ -170,10 +170,10 @@ La documentation détaillée et les diagrammes de conception sont disponibles da
 
 ## 👥 Répartition des rôles du projet
 
-* **Membre 1 (Backend & Base de données)** : Modèles relationnels, routes FastAPI, authentification JWT, gestion de session et persistance.
-* **Membre 2 (NLP & Traitement Documentaire)** : Extraction de texte PDF, détection des sections de CV, analyseur d'offres d'emploi, référentiel de compétences normalisé.
-* **Membre 3 (IA & Scoring Sémantique)** : Modèle vectoriel `SentenceTransformers`, calcul de similarité cosinus, classification des compétences (acquises, partielles, manquantes), moteur de recommandations.
-* **Membre 4 (Frontend, Comparateur & DevOps)** : Application Streamlit 4 étapes, matrice comparative multi-candidats côte à côte, scénarios n8n, dockerisation et benchmark.
+* ** 1 (Backend & Base de données)** : Modèles relationnels, routes FastAPI, authentification JWT, gestion de session et persistance.
+* ** 2 (NLP & Traitement Documentaire)** : Extraction de texte PDF, détection des sections de CV, analyseur d'offres d'emploi, référentiel de compétences normalisé.
+* ** 3 (IA & Scoring Sémantique)** : Modèle vectoriel `SentenceTransformers`, calcul de similarité cosinus, classification des compétences (acquises, partielles, manquantes), moteur de recommandations.
+* ** 4 (Frontend, Comparateur & DevOps)** : Application Streamlit 4 étapes, matrice comparative multi-candidats côte à côte, scénarios n8n, dockerisation et benchmark.
 
 ---
 
