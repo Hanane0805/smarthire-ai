@@ -1,0 +1,54 @@
+{
+  "name": "W3 — Alerte taux d'échec",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 6 }] } },
+      "id": "cron-trigger",
+      "name": "Toutes les 6h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "query": "SELECT COUNT(*) FILTER (WHERE texte_brut IS NULL OR length(texte_brut) < 20) AS echecs, COUNT(*) AS total FROM cvs WHERE date_import >= NOW() - INTERVAL '6 hours';"
+      },
+      "id": "pg-query",
+      "name": "Compter échecs",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [{ "value1": "={{ $json.echecs / $json.total > 0.2 }}", "value2": true }]
+        }
+      },
+      "id": "if-seuil",
+      "name": "Si seuil dépassé",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "admin@smarthire.local",
+        "toEmail": "admin@smarthire.local",
+        "subject": "⚠️ Alerte taux d'échec",
+        "text": "Le taux d'échec d'extraction a dépassé 20%."
+      },
+      "id": "email-alerte",
+      "name": "Email alerte",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [850, 300]
+    }
+  ],
+  "connections": {
+    "Toutes les 6h": { "main": [["Compter échecs"]] },
+    "Compter échecs": { "main": [["Si seuil dépassé"]] },
+    "Si seuil dépassé": { "main": [[null, "Email alerte"]] }
+  }
+}

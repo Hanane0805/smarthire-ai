@@ -1,19 +1,18 @@
 """Dépendances FastAPI : utilisateur courant, session DB."""
 
 from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
-from app.config import settings
 from app.database import get_db
 from app.core.security import decode_access_token
 from app.models.user import Utilisateur
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f"{settings.api_v1_prefix}/auth/login")
+bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def get_current_user(
-    token: str = Depends(oauth2_scheme),
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     db: Session = Depends(get_db),
 ) -> Utilisateur:
     """Récupère l'utilisateur authentifié à partir du jeton JWT."""
@@ -22,7 +21,9 @@ def get_current_user(
         detail="Identifiants invalides",
         headers={"WWW-Authenticate": "Bearer"},
     )
-    payload = decode_access_token(token)
+    if credentials is None or credentials.scheme.lower() != "bearer":
+        raise credentials_exception
+    payload = decode_access_token(credentials.credentials)
     if payload is None:
         raise credentials_exception
     email = payload.get("sub")

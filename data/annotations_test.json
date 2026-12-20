@@ -1,0 +1,60 @@
+[
+  {
+    "id": "paire_1",
+    "description": "Candidat Data Scientist vs Offre Data Scientist (Forte adéquation)",
+    "cv_texte": "Ingénieur Data Science avec 3 ans d'expérience. Maîtrise avancée de Python, SQL et des conteneurs Docker. Conception d'algorithmes d'apprentissage automatique et deep learning avec PyTorch. Travail en équipe sous méthodologie Agile.",
+    "offre_texte": "Nous recherchons un Data Scientist confirmé. Profil recherché : solide maîtrise de Python, SQL, et Machine Learning. La maîtrise de Docker et Git est indispensable. Bonne capacité de travail en équipe.",
+    "competences_cv_attendues": ["Python", "SQL", "Docker", "Machine Learning", "Deep Learning", "PyTorch", "Travail en équipe", "Agile"],
+    "competences_offre_attendues": [
+      {"nom": "Python", "obligatoire": true},
+      {"nom": "SQL", "obligatoire": true},
+      {"nom": "Machine Learning", "obligatoire": true},
+      {"nom": "Docker", "obligatoire": true},
+      {"nom": "Git", "obligatoire": true},
+      {"nom": "Travail en équipe", "obligatoire": false}
+    ],
+    "note_humaine": 85.0
+  },
+  {
+    "id": "paire_2",
+    "description": "Candidat Web Frontend vs Offre Data Scientist (Faible adéquation)",
+    "cv_texte": "Développeur Web Frontend passionné. Expert React, Vue.js, Node.js et création d'API REST. Bonne communication et sens créatif.",
+    "offre_texte": "Nous recherchons un Data Scientist confirmé. Profil recherché : solide maîtrise de Python, SQL, et Machine Learning. La maîtrise de Docker est indispensable.",
+    "competences_cv_attendues": ["React", "Vue.js", "Node.js", "REST API", "Communication", "Créativité"],
+    "competences_offre_attendues": [
+      {"nom": "Python", "obligatoire": true},
+      {"nom": "SQL", "obligatoire": true},
+      {"nom": "Machine Learning", "obligatoire": true},
+      {"nom": "Docker", "obligatoire": true}
+    ],
+    "note_humaine": 10.0
+  },
+  {
+    "id": "paire_3",
+    "description": "Candidat Data Junior / BI vs Offre Business Analyst BI (Très forte adéquation)",
+    "cv_texte": "Analyste de données avec compétences solides sur Excel et Power BI. Extraction et requêtage de bases de données avec SQL. Anglais courant et esprit critique.",
+    "offre_texte": "Poste : Business Intelligence Analyst. Compétences obligatoires : Power BI et SQL. La maîtrise avancée d'Excel et de l'anglais technique est demandée.",
+    "competences_cv_attendues": ["Excel", "Power BI", "SQL", "Anglais", "Esprit critique"],
+    "competences_offre_attendues": [
+      {"nom": "Power BI", "obligatoire": true},
+      {"nom": "SQL", "obligatoire": true},
+      {"nom": "Excel", "obligatoire": false},
+      {"nom": "Anglais", "obligatoire": false}
+    ],
+    "note_humaine": 95.0
+  },
+  {
+    "id": "paire_4",
+    "description": "Candidat ML avec termes français vs Offre termes anglais (Test sémantique)",
+    "cv_texte": "Spécialiste en science des données et apprentissage automatique. Développement de réseaux de neurones pour l'analyse d'images. Pratique de Git et Linux.",
+    "offre_texte": "Recherche Ingénieur IA. Compétences requises : Machine Learning, Deep Learning, Git. Azure est un plus.",
+    "competences_cv_attendues": ["Data Science", "Machine Learning", "Deep Learning", "Git", "Linux"],
+    "competences_offre_attendues": [
+      {"nom": "Machine Learning", "obligatoire": true},
+      {"nom": "Deep Learning", "obligatoire": true},
+      {"nom": "Git", "obligatoire": true},
+      {"nom": "Azure", "obligatoire": false}
+    ],
+    "note_humaine": 80.0
+  }
+]

@@ -1,0 +1,1 @@
+"""Configuration des tests pytest."""

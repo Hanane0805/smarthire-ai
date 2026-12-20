@@ -1,23 +1,28 @@
-"""Sécurité : hachage des mots de passe et JWT."""
+"""Sécurité : hachage des mots de passe avec bcrypt et génération de jetons JWT."""
 
 from datetime import datetime, timedelta, timezone
 from typing import Any
+import bcrypt
 from jose import jwt, JWTError
-from passlib.context import CryptContext
 
 from app.config import settings
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-
 
 def hash_password(mot_de_passe: str) -> str:
-    """Hache un mot de passe avec bcrypt."""
-    return pwd_context.hash(mot_de_passe)
+    """Hache un mot de passe de façon sécurisée avec bcrypt (max 72 octets)."""
+    pwd_bytes = mot_de_passe.encode("utf-8")[:72]
+    salt = bcrypt.gensalt()
+    return bcrypt.hashpw(pwd_bytes, salt).decode("utf-8")
 
 
 def verify_password(mot_de_passe_clair: str, mot_de_passe_hash: str) -> bool:
-    """Vérifie un mot de passe par rapport à son hash."""
-    return pwd_context.verify(mot_de_passe_clair, mot_de_passe_hash)
+    """Vérifie un mot de passe en clair par rapport à son hash bcrypt."""
+    try:
+        pwd_bytes = mot_de_passe_clair.encode("utf-8")[:72]
+        hash_bytes = mot_de_passe_hash.encode("utf-8")
+        return bcrypt.checkpw(pwd_bytes, hash_bytes)
+    except Exception:
+        return False
 
 
 def create_access_token(data: dict[str, Any], expires_delta: timedelta | None = None) -> str:

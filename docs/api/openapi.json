@@ -1,0 +1,2243 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SmartHire AI",
+    "description": "Système intelligent de correspondance CV–offre d'emploi",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Register",
+        "description": "Crée un compte utilisateur.",
+        "operationId": "register_api_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UtilisateurCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UtilisateurRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Login",
+        "description": "Authentifie un utilisateur et renvoie un jeton JWT.",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UtilisateurLogin"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Me",
+        "description": "Renvoie l'utilisateur authentifié.",
+        "operationId": "me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UtilisateurRead"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Modifier Profil",
+        "description": "Met à jour les informations du profil utilisateur connecté.",
+        "operationId": "modifier_profil_api_v1_auth_me_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UtilisateurUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UtilisateurRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/me/password": {
+      "put": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Changer Mot De Passe",
+        "description": "Permet à l'utilisateur connecté de modifier son mot de passe.",
+        "operationId": "changer_mot_de_passe_api_v1_auth_me_password_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MotDePasseUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/users": {
+      "get": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Lister Utilisateurs",
+        "description": "Liste tous les comptes utilisateurs (réservé aux administrateurs).",
+        "operationId": "lister_utilisateurs_api_v1_auth_users_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UtilisateurRead"
+                  },
+                  "type": "array",
+                  "title": "Response Lister Utilisateurs Api V1 Auth Users Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/users/{user_id}": {
+      "put": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Modifier Utilisateur Admin",
+        "description": "Modifie le rôle ou le statut actif d'un utilisateur (admin seulement).",
+        "operationId": "modifier_utilisateur_admin_api_v1_auth_users__user_id__put",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "User Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UtilisateurAdminUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UtilisateurRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Supprimer Utilisateur",
+        "description": "Supprime un compte utilisateur (admin seulement).",
+        "operationId": "supprimer_utilisateur_api_v1_auth_users__user_id__delete",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cv/": {
+      "get": {
+        "tags": [
+          "CV"
+        ],
+        "summary": "Lister Cvs",
+        "description": "Liste les CV de l'utilisateur courant avec éléments et compétences.",
+        "operationId": "lister_cvs_api_v1_cv__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CVRead"
+                  },
+                  "type": "array",
+                  "title": "Response Lister Cvs Api V1 Cv  Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "CV"
+        ],
+        "summary": "Importer Cv",
+        "description": "Importe un CV PDF, extrait le texte, découpe les sections et associe les compétences.",
+        "operationId": "importer_cv_api_v1_cv__post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_importer_cv_api_v1_cv__post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CVRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/cv/{cv_id}": {
+      "get": {
+        "tags": [
+          "CV"
+        ],
+        "summary": "Get Cv",
+        "description": "Récupère le détail complet d'un CV.",
+        "operationId": "get_cv_api_v1_cv__cv_id__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cv_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Cv Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CVRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "CV"
+        ],
+        "summary": "Modifier Cv",
+        "description": "Met à jour les informations d'un CV (ex: renommage du fichier).",
+        "operationId": "modifier_cv_api_v1_cv__cv_id__put",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cv_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Cv Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CVUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CVRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "CV"
+        ],
+        "summary": "Supprimer Cv",
+        "description": "Supprime un CV et l'ensemble de ses éléments en cascade.",
+        "operationId": "supprimer_cv_api_v1_cv__cv_id__delete",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cv_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Cv Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/offres/": {
+      "get": {
+        "tags": [
+          "Offres"
+        ],
+        "summary": "Lister Offres",
+        "description": "Liste l'ensemble des offres d'emploi enregistrées.",
+        "operationId": "lister_offres_api_v1_offres__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OffreRead"
+                  },
+                  "type": "array",
+                  "title": "Response Lister Offres Api V1 Offres  Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Offres"
+        ],
+        "summary": "Creer Offre",
+        "description": "Enregistre une offre, extrait les exigences et classe les compétences requises/souhaitées.",
+        "operationId": "creer_offre_api_v1_offres__post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OffreCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffreRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/offres/{offre_id}": {
+      "get": {
+        "tags": [
+          "Offres"
+        ],
+        "summary": "Get Offre",
+        "description": "Détail complet d'une offre avec compétences et exigences.",
+        "operationId": "get_offre_api_v1_offres__offre_id__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offre_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Offre Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffreRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Offres"
+        ],
+        "summary": "Modifier Offre",
+        "description": "Met à jour une offre d'emploi existante et ré-évalue les compétences requises.",
+        "operationId": "modifier_offre_api_v1_offres__offre_id__put",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offre_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Offre Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OffreUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffreRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Offres"
+        ],
+        "summary": "Supprimer Offre",
+        "description": "Supprime une offre d'emploi et ses analyses associées en cascade.",
+        "operationId": "supprimer_offre_api_v1_offres__offre_id__delete",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offre_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Offre Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/": {
+      "get": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Lister Analyses",
+        "description": "Historique des analyses de l'utilisateur courant.",
+        "operationId": "lister_analyses_api_v1_analyses__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AnalyseResume"
+                  },
+                  "type": "array",
+                  "title": "Response Lister Analyses Api V1 Analyses  Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Lancer Analyse",
+        "description": "Lance une analyse CV × offre et enregistre le résultat.",
+        "operationId": "lancer_analyse_api_v1_analyses__post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyseCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyseRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analyses/{analyse_id}": {
+      "get": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Get Analyse",
+        "operationId": "get_analyse_api_v1_analyses__analyse_id__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "analyse_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Analyse Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyseRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Supprimer Analyse",
+        "operationId": "supprimer_analyse_api_v1_analyses__analyse_id__delete",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "analyse_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Analyse Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/competences/": {
+      "get": {
+        "tags": [
+          "Compétences"
+        ],
+        "summary": "Lister Competences",
+        "description": "Liste les compétences du référentiel (tous les utilisateurs connectés).",
+        "operationId": "lister_competences_api_v1_competences__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "categorie",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Categorie"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CompetenceRead"
+                  },
+                  "title": "Response Lister Competences Api V1 Competences  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Compétences"
+        ],
+        "summary": "Creer Competence",
+        "description": "Ajoute une compétence au référentiel (admin seulement).",
+        "operationId": "creer_competence_api_v1_competences__post",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompetenceCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetenceRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/competences/categories": {
+      "get": {
+        "tags": [
+          "Compétences"
+        ],
+        "summary": "Lister Categories",
+        "description": "Retourne la liste des catégories distinctes de compétences.",
+        "operationId": "lister_categories_api_v1_competences_categories_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response Lister Categories Api V1 Competences Categories Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/competences/{competence_id}": {
+      "get": {
+        "tags": [
+          "Compétences"
+        ],
+        "summary": "Get Competence",
+        "description": "Récupère une compétence par son ID.",
+        "operationId": "get_competence_api_v1_competences__competence_id__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "competence_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Competence Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetenceRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Compétences"
+        ],
+        "summary": "Modifier Competence",
+        "operationId": "modifier_competence_api_v1_competences__competence_id__put",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "competence_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Competence Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompetenceUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetenceRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Compétences"
+        ],
+        "summary": "Supprimer Competence",
+        "operationId": "supprimer_competence_api_v1_competences__competence_id__delete",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "competence_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Competence Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/": {
+      "get": {
+        "tags": [
+          "Statistiques & Dashboard"
+        ],
+        "summary": "Get Dashboard Stats",
+        "description": "Retourne les métriques clés de l'application et les compétences les plus recherchées.",
+        "operationId": "get_dashboard_stats_api_v1_stats__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsDashboard"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/internal/notifications": {
+      "post": {
+        "tags": [
+          "Interne / Webhooks n8n"
+        ],
+        "summary": "Journaliser Notification",
+        "description": "Enregistre le statut d'une notification déclenchée par n8n.",
+        "operationId": "journaliser_notification_internal_notifications_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "tags": [
+          "Santé"
+        ],
+        "summary": "Healthcheck",
+        "description": "Vérifie que l'API répond.",
+        "operationId": "healthcheck__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalyseCreate": {
+        "properties": {
+          "cv_id": {
+            "type": "integer",
+            "title": "Cv Id"
+          },
+          "offre_id": {
+            "type": "integer",
+            "title": "Offre Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cv_id",
+          "offre_id"
+        ],
+        "title": "AnalyseCreate"
+      },
+      "AnalyseRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "utilisateur_id": {
+            "type": "integer",
+            "title": "Utilisateur Id"
+          },
+          "cv_id": {
+            "type": "integer",
+            "title": "Cv Id"
+          },
+          "offre_id": {
+            "type": "integer",
+            "title": "Offre Id"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "version_modele": {
+            "type": "string",
+            "title": "Version Modele"
+          },
+          "date_analyse": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Date Analyse"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/DetailCritereRead"
+            },
+            "type": "array",
+            "title": "Details",
+            "default": []
+          },
+          "recommandations": {
+            "items": {
+              "$ref": "#/components/schemas/RecommandationRead"
+            },
+            "type": "array",
+            "title": "Recommandations",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "utilisateur_id",
+          "cv_id",
+          "offre_id",
+          "score",
+          "version_modele",
+          "date_analyse"
+        ],
+        "title": "AnalyseRead"
+      },
+      "AnalyseResume": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "cv_nom": {
+            "type": "string",
+            "title": "Cv Nom"
+          },
+          "offre_titre": {
+            "type": "string",
+            "title": "Offre Titre"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "date_analyse": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Date Analyse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "cv_nom",
+          "offre_titre",
+          "score",
+          "date_analyse"
+        ],
+        "title": "AnalyseResume",
+        "description": "Version courte pour la liste d'historique."
+      },
+      "Body_importer_cv_api_v1_cv__post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_importer_cv_api_v1_cv__post"
+      },
+      "CVRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "utilisateur_id": {
+            "type": "integer",
+            "title": "Utilisateur Id"
+          },
+          "nom_fichier": {
+            "type": "string",
+            "title": "Nom Fichier"
+          },
+          "texte_brut": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Texte Brut"
+          },
+          "date_import": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Date Import"
+          },
+          "elements": {
+            "items": {
+              "$ref": "#/components/schemas/ElementCVRead"
+            },
+            "type": "array",
+            "title": "Elements",
+            "default": []
+          },
+          "competences": {
+            "items": {
+              "$ref": "#/components/schemas/CompetenceRead"
+            },
+            "type": "array",
+            "title": "Competences",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "utilisateur_id",
+          "nom_fichier",
+          "date_import"
+        ],
+        "title": "CVRead"
+      },
+      "CVUpdate": {
+        "properties": {
+          "nom_fichier": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Nom Fichier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nom_fichier"
+        ],
+        "title": "CVUpdate"
+      },
+      "CompetenceCreate": {
+        "properties": {
+          "nom": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Nom"
+          },
+          "categorie": {
+            "type": "string",
+            "pattern": "^(technique|transversale)$",
+            "title": "Categorie",
+            "default": "technique"
+          },
+          "synonymes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Synonymes",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "nom"
+        ],
+        "title": "CompetenceCreate"
+      },
+      "CompetenceFreq": {
+        "properties": {
+          "nom": {
+            "type": "string",
+            "title": "Nom"
+          },
+          "categorie": {
+            "type": "string",
+            "title": "Categorie"
+          },
+          "frequence": {
+            "type": "integer",
+            "title": "Frequence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nom",
+          "categorie",
+          "frequence"
+        ],
+        "title": "CompetenceFreq"
+      },
+      "CompetenceRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "nom": {
+            "type": "string",
+            "title": "Nom"
+          },
+          "categorie": {
+            "type": "string",
+            "title": "Categorie"
+          },
+          "synonymes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Synonymes",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nom",
+          "categorie"
+        ],
+        "title": "CompetenceRead"
+      },
+      "CompetenceUpdate": {
+        "properties": {
+          "nom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nom"
+          },
+          "categorie": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(technique|transversale)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categorie"
+          },
+          "synonymes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Synonymes"
+          }
+        },
+        "type": "object",
+        "title": "CompetenceUpdate"
+      },
+      "DetailCritereRead": {
+        "properties": {
+          "competence_id": {
+            "type": "integer",
+            "title": "Competence Id"
+          },
+          "competence_nom": {
+            "type": "string",
+            "title": "Competence Nom"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          },
+          "similarite": {
+            "type": "number",
+            "title": "Similarite"
+          },
+          "poids": {
+            "type": "number",
+            "title": "Poids"
+          },
+          "obligatoire": {
+            "type": "boolean",
+            "title": "Obligatoire",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "competence_id",
+          "competence_nom",
+          "statut",
+          "similarite",
+          "poids"
+        ],
+        "title": "DetailCritereRead"
+      },
+      "ElementCVRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "intitule": {
+            "type": "string",
+            "title": "Intitule"
+          },
+          "organisme": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisme"
+          },
+          "periode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Periode"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "intitule"
+        ],
+        "title": "ElementCVRead"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MotDePasseUpdate": {
+        "properties": {
+          "ancien_mot_de_passe": {
+            "type": "string",
+            "title": "Ancien Mot De Passe"
+          },
+          "nouveau_mot_de_passe": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 6,
+            "title": "Nouveau Mot De Passe"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ancien_mot_de_passe",
+          "nouveau_mot_de_passe"
+        ],
+        "title": "MotDePasseUpdate"
+      },
+      "NotificationCreate": {
+        "properties": {
+          "analyse_id": {
+            "type": "integer",
+            "title": "Analyse Id"
+          },
+          "canal": {
+            "type": "string",
+            "title": "Canal",
+            "default": "email"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut",
+            "default": "envoye"
+          },
+          "message_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "analyse_id"
+        ],
+        "title": "NotificationCreate"
+      },
+      "OffreCompetenceRead": {
+        "properties": {
+          "competence_id": {
+            "type": "integer",
+            "title": "Competence Id"
+          },
+          "nom": {
+            "type": "string",
+            "title": "Nom"
+          },
+          "categorie": {
+            "type": "string",
+            "title": "Categorie"
+          },
+          "obligatoire": {
+            "type": "boolean",
+            "title": "Obligatoire"
+          }
+        },
+        "type": "object",
+        "required": [
+          "competence_id",
+          "nom",
+          "categorie",
+          "obligatoire"
+        ],
+        "title": "OffreCompetenceRead"
+      },
+      "OffreCreate": {
+        "properties": {
+          "titre": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Titre"
+          },
+          "entreprise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entreprise"
+          },
+          "texte_brut": {
+            "type": "string",
+            "minLength": 50,
+            "title": "Texte Brut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "titre",
+          "texte_brut"
+        ],
+        "title": "OffreCreate"
+      },
+      "OffreRead": {
+        "properties": {
+          "titre": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Titre"
+          },
+          "entreprise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entreprise"
+          },
+          "texte_brut": {
+            "type": "string",
+            "minLength": 50,
+            "title": "Texte Brut"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "date_saisie": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Date Saisie"
+          },
+          "competences": {
+            "items": {
+              "$ref": "#/components/schemas/OffreCompetenceRead"
+            },
+            "type": "array",
+            "title": "Competences",
+            "default": []
+          },
+          "exigences": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exigences",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "titre",
+          "texte_brut",
+          "id",
+          "date_saisie"
+        ],
+        "title": "OffreRead"
+      },
+      "OffreUpdate": {
+        "properties": {
+          "titre": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Titre"
+          },
+          "entreprise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entreprise"
+          },
+          "texte_brut": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 50
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Texte Brut"
+          }
+        },
+        "type": "object",
+        "title": "OffreUpdate"
+      },
+      "RecommandationRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "texte": {
+            "type": "string",
+            "title": "Texte"
+          },
+          "priorite": {
+            "type": "string",
+            "title": "Priorite"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "texte",
+          "priorite"
+        ],
+        "title": "RecommandationRead"
+      },
+      "StatsDashboard": {
+        "properties": {
+          "total_cvs": {
+            "type": "integer",
+            "title": "Total Cvs"
+          },
+          "total_offres": {
+            "type": "integer",
+            "title": "Total Offres"
+          },
+          "total_analyses": {
+            "type": "integer",
+            "title": "Total Analyses"
+          },
+          "score_moyen": {
+            "type": "number",
+            "title": "Score Moyen"
+          },
+          "meilleur_score": {
+            "type": "number",
+            "title": "Meilleur Score"
+          },
+          "top_competences": {
+            "items": {
+              "$ref": "#/components/schemas/CompetenceFreq"
+            },
+            "type": "array",
+            "title": "Top Competences",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_cvs",
+          "total_offres",
+          "total_analyses",
+          "score_moyen",
+          "meilleur_score"
+        ],
+        "title": "StatsDashboard"
+      },
+      "Token": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "utilisateur": {
+            "$ref": "#/components/schemas/UtilisateurRead"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "utilisateur"
+        ],
+        "title": "Token"
+      },
+      "UtilisateurAdminUpdate": {
+        "properties": {
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(candidat|administrateur|recruteur)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "actif": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actif"
+          }
+        },
+        "type": "object",
+        "title": "UtilisateurAdminUpdate"
+      },
+      "UtilisateurCreate": {
+        "properties": {
+          "nom": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 2,
+            "title": "Nom"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "mot_de_passe": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Mot De Passe"
+          },
+          "role": {
+            "type": "string",
+            "pattern": "^(candidat|administrateur)$",
+            "title": "Role",
+            "default": "candidat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nom",
+          "email",
+          "mot_de_passe"
+        ],
+        "title": "UtilisateurCreate"
+      },
+      "UtilisateurLogin": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "mot_de_passe": {
+            "type": "string",
+            "title": "Mot De Passe"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "mot_de_passe"
+        ],
+        "title": "UtilisateurLogin"
+      },
+      "UtilisateurRead": {
+        "properties": {
+          "nom": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 2,
+            "title": "Nom"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "date_creation": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Date Creation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nom",
+          "email",
+          "id",
+          "role",
+          "date_creation"
+        ],
+        "title": "UtilisateurRead"
+      },
+      "UtilisateurUpdate": {
+        "properties": {
+          "nom": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nom"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "email"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "title": "UtilisateurUpdate"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "OAuth2PasswordBearer": {
+        "type": "oauth2",
+        "flows": {
+          "password": {
+            "scopes": {},
+            "tokenUrl": "/api/v1/auth/login"
+          }
+        }
+      }
+    }
+  }
+}

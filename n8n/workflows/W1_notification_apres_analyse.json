@@ -1,0 +1,70 @@
+{
+  "name": "W1 — Notification après analyse",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "analyse-terminee",
+        "responseMode": "onReceived"
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook analyse",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/v1/analyses/{{ $json.body.analyse_id }}",
+        "options": {}
+      },
+      "id": "fetch-analyse",
+      "name": "Récupérer analyse",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@smarthire.local",
+        "toEmail": "={{ $json.utilisateur.email }}",
+        "subject": "Votre analyse SmartHire AI est prête",
+        "text": "=Bonjour {{ $json.utilisateur.nom }},\n\nVotre score de correspondance est de {{ $json.score }}%.\nConsultez vos recommandations dans l'application.\n\n— SmartHire AI"
+      },
+      "id": "send-email",
+      "name": "Email récapitulatif",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/internal/notifications",
+        "bodyParameters": {
+          "analyse_id": "={{ $('Webhook analyse').item.json.body.analyse_id }}",
+          "canal": "email",
+          "statut": "envoye"
+        }
+      },
+      "id": "log-notification",
+      "name": "Journaliser",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [850, 300]
+    }
+  ],
+  "connections": {
+    "Webhook analyse": {
+      "main": [["Récupérer analyse"]]
+    },
+    "Récupérer analyse": {
+      "main": [["Email récapitulatif"]]
+    },
+    "Email récapitulatif": {
+      "main": [["Journaliser"]]
+    }
+  }
+}

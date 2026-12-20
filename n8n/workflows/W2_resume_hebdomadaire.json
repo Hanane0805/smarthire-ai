@@ -1,0 +1,45 @@
+{
+  "name": "W2 — Résumé hebdomadaire",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{}]
+        }
+      },
+      "id": "cron-trigger",
+      "name": "Chaque semaine",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "query": "SELECT date_trunc('day', date_analyse) AS jour, COUNT(*) AS nb_analyses, AVG(score) AS score_moyen FROM analyses WHERE date_analyse >= NOW() - INTERVAL '7 days' GROUP BY jour ORDER BY jour;"
+      },
+      "id": "pg-query",
+      "name": "PostgreSQL",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "admin@smarthire.local",
+        "toEmail": "admin@smarthire.local",
+        "subject": "Rapport hebdomadaire SmartHire AI",
+        "text": "=Nombre d'analyses : {{ $json.nb_analyses }}\nScore moyen : {{ $json.score_moyen }}"
+      },
+      "id": "email-admin",
+      "name": "Email admin",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "Chaque semaine": { "main": [["PostgreSQL"]] },
+    "PostgreSQL": { "main": [["Email admin"]] }
+  }
+}
